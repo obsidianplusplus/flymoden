@@ -1,4 +1,4 @@
-# FLYCAT 信号监控仪表盘 (Flycat Signal Dashboard)
+# FLYMODEN 飞猫 M20 信号监控仪表盘 (Flycat Signal Dashboard)
 
 这是一个专为 CPE 路由器（默认 IP: `192.168.88.1`）设计的现代化 Web 信号监控看板。它通过 Node.js 后端代理处理复杂的路由器登录验证与加密通信，并在前端提供美观、实时的信号质量可视化界面。
 
