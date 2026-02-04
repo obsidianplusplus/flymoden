@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信号反馈 | 高级仪表盘</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-container">
+        <header>
+            <div class="logo">FLYCAT 信号监控</div>
+            <div class="status-indicator" id="connectionStatus">
+                <span class="dot"></span> 连接中...
+            </div>
+        </header>
+
+        <main>
+            <!-- Score Section -->
+            <section class="score-section">
+                <div class="score-circle-container">
+                    <svg class="score-ring" width="200" height="200">
+                        <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+                        <circle class="ring-progress" cx="100" cy="100" r="90"></circle>
+                    </svg>
+                    <div class="score-text">
+                        <span id="scoreValue">--</span>
+                        <span class="label">综合评分</span>
+                    </div>
+                </div>
+                <div class="grade-badge" id="gradeBadge">--</div>
+            </section>
+
+            <!-- Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="card metric-card delay-1">
+                    <div class="card-icon">📶</div>
+                    <div class="metric-info">
+                        <h3>RSRP</h3>
+                        <p class="metric-value"><span id="rsrp">--</span> <small>dBm</small></p>
+                        <div class="metric-bar">
+                            <div class="bar-fill" id="rsrpBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card metric-card delay-2">
+                    <div class="card-icon">⚡</div>
+                    <div class="metric-info">
+                        <h3>SINR</h3>
+                        <p class="metric-value"><span id="sinr">--</span> <small>dB</small></p>
+                        <div class="metric-bar">
+                            <div class="bar-fill" id="sinrBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card metric-card delay-3">
+                    <div class="card-icon">📉</div>
+                    <div class="metric-info">
+                        <h3>RSRQ</h3>
+                        <p class="metric-value"><span id="rsrq">--</span> <small>dB</small></p>
+                        <div class="metric-bar">
+                            <div class="bar-fill" id="rsrqBar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card metric-card delay-4">
+                    <div class="card-icon">📊</div>
+                    <div class="metric-info">
+                        <h3>RSSI</h3>
+                        <p class="metric-value"><span id="rssi">--</span> <small>dBm</small></p>
+                        <div class="metric-bar">
+                            <div class="bar-fill" id="rssiBar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="additional-info">
+                <div class="info-item">
+                    <span>载波聚合 (CA) 数量:</span>
+                    <span id="caCount">0</span>
+                </div>
+            </div>
+
+            <button id="refreshBtn" class="premium-btn">
+                <span>刷新信号</span>
+            </button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
